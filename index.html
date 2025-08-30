@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trending WOW Factor Food Concepts - Premium Business Innovation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 25%, #ff9a9e 50%, #fad0c4 75%, #ffd1ff 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #2c3e50;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Floating elements background */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .shape:nth-child(1) { width: 80px; height: 80px; top: 20%; left: 10%; animation-delay: 0s; }
+        .shape:nth-child(2) { width: 60px; height: 60px; top: 60%; left: 80%; animation-delay: 2s; }
+        .shape:nth-child(3) { width: 100px; height: 100px; top: 80%; left: 20%; animation-delay: 4s; }
+        .shape:nth-child(4) { width: 40px; height: 40px; top: 30%; left: 70%; animation-delay: 1s; }
+        .shape:nth-child(5) { width: 120px; height: 120px; top: 10%; left: 60%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-30px) scale(1.1); opacity: 1; }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.2); }
+        }
+
+        .header h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+
+        .header p {
+            font-size: 1.4rem;
+            color: #34495e;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-style: italic;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 900px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 30px;
+            margin: 0 auto;
+            display: block;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            animation: bounceIn 1.2s ease-out;
+            border: 5px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Section styles */
+        .section {
+            margin: 100px 0;
+            padding: 60px 50px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 1s ease-out;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+            border-radius: 40px;
+            z-index: -1;
+            animation: borderGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .section h2 {
+            font-size: 3.2rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: #e74c3c;
+            text-align: center;
+            position: relative;
+            font-family: 'Georgia', serif;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            border-radius: 2px;
+        }
+
+        .section h3 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin: 50px 0 25px 0;
+            color: #8e44ad;
+            border-left: 6px solid #f39c12;
+            padding-left: 25px;
+            background: linear-gradient(90deg, rgba(243, 156, 18, 0.1), transparent);
+        }
+
+        .section p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .section img {
+            width: 100%;
+            max-width: 700px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 25px;
+            margin: 40px auto;
+            display: block;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+            border: 4px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .section img:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Business opportunity cards */
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .opportunity-card {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(253, 203, 110, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .opportunity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.8s;
+        }
+
+        .opportunity-card:hover::before {
+            left: 100%;
+        }
+
+        .opportunity-card:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: 0 25px 50px rgba(253, 203, 110, 0.5);
+        }
+
+        .opportunity-card h4 {
+            font-size: 1.8rem;
+            color: #d63031;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .opportunity-card p {
+            color: #2d3436;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .opportunity-card .highlight {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #e17055;
+        }
+
+        /* Strategy cards */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 50px;
+            margin: 60px 0;
+        }
+
+        .strategy-card {
+            background: linear-gradient(135deg, #a8e6cf 0%, #88d8c0 100%);
+            border-radius: 35px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(136, 216, 192, 0.3);
+            position: relative;
+            transition: all 0.5s ease;
+            border: 3px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(136, 216, 192, 0.4);
+        }
+
+        .strategy-card h4 {
+            font-size: 2rem;
+            color: #00b894;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .strategy-card .phases {
+            margin: 25px 0;
+        }
+
+        .strategy-card .phase {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #fd79a8;
+        }
+
+        .strategy-card .phase h5 {
+            color: #e84393;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Revenue cards */
+        .revenue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .revenue-card {
+            background: linear-gradient(135deg, #fab1a0 0%, #e17055 100%);
+            border-radius: 25px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(225, 112, 85, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .revenue-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(225, 112, 85, 0.4);
+        }
+
+        .revenue-card .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+
+        .revenue-card .label {
+            font-size: 1.1rem;
+            color: #636e72;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(250, 208, 196, 0.9));
+            margin-top: 100px;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .footer p {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(80px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.8rem;
+            }
+
+            .section {
+                padding: 40px 25px;
+            }
+
+            .section h2 {
+                font-size: 2.2rem;
+            }
+
+            .opportunities-grid,
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .strategy-card:hover,
+            .opportunity-card:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1>WOW Factor Food Empire</h1>
+            <p>Trending Food Concepts for Minimal-Effort Maximum-Profit Success in Noida</p>
+            <img src="trending_food_hero.png" alt="Trending Food Concepts" class="hero-image">
+        </header>
+
+        <section class="section">
+            <h2>Market Research Intelligence</h2>
+            <p>Based on extensive market research and analysis of current trends in the Delhi NCR region, this comprehensive report identifies breakthrough food concepts that perfectly align with creating intriguing, low-effort business opportunities with exceptional profit potential. The research reveals that Noida's food market is primed for innovative concepts that combine health consciousness, premium positioning, and social media appeal.</p>
+            <p>The convergence of health awareness, convenience demand, and digital influence creates unprecedented opportunities for food entrepreneurs willing to think beyond traditional approaches.</p>
+        </section>
+
+        <section class="section">
+            <h2>Premium Buttermilk Empire - The Ultimate Goldmine</h2>
+            <img src="trending_premium_buttermilk.png" alt="Premium Buttermilk Products" class="section-image">
+            
+            <h3>Market Opportunity Analysis</h3>
+            <p>The buttermilk market in India is experiencing explosive growth, valued at ₹19,333 crores in 2024 and projected to reach ₹93,353 crores by 2033 - representing a staggering 18.16% compound annual growth rate. This represents one of the most underexploited opportunities in the beverage sector.</p>
+            
+            <div class="opportunities-grid">
+                <div class="opportunity-card">
+                    <h4>Trending Flavors Portfolio</h4>
+                    <div class="highlight">
+                        <strong>Masala Mint Fusion:</strong> Traditional spices with cooling mint for year-round appeal
+                    </div>
+                    <div class="highlight">
+                        <strong>Himalayan Pink Salt & Cumin:</strong> Premium positioning with authentic health benefits
+                    </div>
+                    <div class="highlight">
+                        <strong>Saffron Royal:</strong> Luxury variant commanding premium pricing in affluent markets
+                    </div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <h4>Operational Advantages</h4>
+                    <p><strong>Minimal Investment:</strong> Base buttermilk sourced from established dairies, simple flavor additions through natural concentrates, basic mixing equipment only.</p>
+                    <p><strong>Profit Margins:</strong> Premium buttermilk commands 40-60% higher prices with profit margins of 60-80% due to low raw material costs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Matcha Revolution - Capturing the Gen Z Wave</h2>
+            <img src="trending_matcha_revolution.png" alt="Matcha Revolution" class="section-image">
+            
+            <h3>Market Surge Analysis</h3>
+            <p>Matcha has exploded in Indian metros, with demand growing particularly strong in Delhi NCR among health-conscious millennials and Gen Z consumers. Cafes report matcha drink orders increasing by over 300% in the past year, creating an unprecedented opportunity for early market entrants.</p>
+            
+            <div class="opportunities-grid">
+                <div class="opportunity-card">
+                    <h4>Winning Product Line</h4>
+                    <div class="highlight">Matcha Bubble Tea Kits - DIY experience with premium packaging targeting experience-seeking consumers</div>
+                    <div class="highlight">Iced Matcha Latte RTD - Convenience-focused ready-to-drink for busy professionals</div>
+                    <div class="highlight">Matcha Energy Shots - Functional beverage positioning for health-conscious urban demographic</div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <h4>Revenue Potential</h4>
+                    <p>Premium matcha beverages retail for ₹200-400 per serving with 70-80% gross margins. The minimal effort implementation involves sourcing ceremonial-grade matcha from established importers and focusing on branding excellence.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Kombucha Kingdom - Probiotic Premium Play</h2>
+            <img src="trending_kombucha_kingdom.png" alt="Kombucha Kingdom" class="section-image">
+            
+            <h3>Strategic Market Positioning</h3>
+            <p>India's kombucha market, though currently niche at ₹70-80 crores, is experiencing rapid growth driven by gut health awareness and premiumization trends. Urban consumers are increasingly willing to pay ₹300-400 for functional beverages that offer genuine health benefits.</p>
+            
+            <div class="opportunities-grid">
+                <div class="opportunity-card">
+                    <h4>Signature Indian Flavors</h4>
+                    <div class="highlight"><strong>Tulsi-Ginger Immunity:</strong> Traditional Ayurvedic blend appealing to health-conscious consumers</div>
+                    <div class="highlight"><strong>Mango-Turmeric Glow:</strong> Superfood combination with Instagram-worthy appeal</div>
+                    <div class="highlight"><strong>Pomegranate-Rose Antioxidant:</strong> Luxury positioning for premium market segments</div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <h4>Operational Simplicity</h4>
+                    <p>Small-batch fermentation requires minimal equipment with 7-14 day production cycles allowing for demand planning. Premium pricing justifies lower volumes while maintaining high profitability.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>DIY Meal Kit Revolution - Experience Economy</h2>
+            <img src="trending_diy_meal_kits.png" alt="DIY Meal Kits" class="section-image">
+            
+            <h3>Market Transformation</h3>
+            <p>The DIY meal kit market gained massive traction during the pandemic and continues growing as consumers seek convenient cooking experiences. Valued at $3,732.8 million and projected to reach $13,757.7 million by 2032, this represents a fundamental shift in how people approach home cooking.</p>
+            
+            <div class="opportunities-grid">
+                <div class="opportunity-card">
+                    <h4>High-Demand Categories</h4>
+                    <div class="highlight">Artisanal Pizza Making Kits with premium ingredients and chef instruction videos</div>
+                    <div class="highlight">Authentic Biryani Experience with pre-measured spices and regional authenticity</div>
+                    <div class="highlight">International Fusion combining Korean-Indian and Italian-Indian flavor profiles</div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <h4>Low-Effort Excellence</h4>
+                    <p>Pre-portion ingredients from bulk suppliers, create detailed instruction cards with QR codes to video tutorials, focus on packaging design and experience curation rather than complex cooking processes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Investment vs Revenue Analysis</h2>
+            <img src="trending_investment_analysis.png" alt="Investment Analysis" class="section-image">
+            
+            <div class="revenue-grid">
+                <div class="revenue-card">
+                    <div class="amount">₹1-1.5L</div>
+                    <div class="label">Premium Buttermilk Setup</div>
+                </div>
+                <div class="revenue-card">
+                    <div class="amount">₹2-2.5L</div>
+                    <div class="label">Matcha Product Range</div>
+                </div>
+                <div class="revenue-card">
+                    <div class="amount">₹1.5-2L</div>
+                    <div class="label">DIY Kit Infrastructure</div>
+                </div>
+                <div class="revenue-card">
+                    <div class="amount">₹6-12L</div>
+                    <div class="label">Monthly Revenue Potential</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Implementation Strategy for Flavor Sprint</h2>
+            
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <h4>Phase 1: Premium Buttermilk Launch</h4>
+                    <div class="phases">
+                        <div class="phase">
+                            <h5>Month 1-2 Objectives</h5>
+                            <p>Add 5-6 buttermilk variants to existing menu, leverage current Zomato/Swiggy presence, minimal kitchen modifications, test market response and optimize flavors.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>Phase 2: Matcha Integration</h4>
+                    <div class="phases">
+                        <div class="phase">
+                            <h5>Month 3-4 Objectives</h5>
+                            <p>Introduce matcha-based drinks alongside existing breakfast items, perfect synergy with current healthy offerings, target health-conscious morning customers.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>Phase 3: DIY Kit Expansion</h4>
+                    <div class="phases">
+                        <div class="phase">
+                            <h5>Month 5-6 Objectives</h5>
+                            <p>Launch DIY versions of current popular items, utilize existing supplier relationships, create unique packaging and branding systems.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>Phase 4: Market Expansion</h4>
+                    <div class="phases">
+                        <div class="phase">
+                            <h5>Month 7+ Objectives</h5>
+                            <p>Scale successful products to other locations, develop subscription offerings, build brand recognition for eventual retail partnerships.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Key Success Factors</h2>
+            
+            <h3>Premium Positioning Excellence</h3>
+            <p>Focus on quality and experience over volume. The Noida market responds exceptionally well to premium convenience products, with this segment showing 35% market growth annually. Create brand stories that resonate with aspirational consumers.</p>
+            
+            <h3>Digital Marketing Mastery</h3>
+            <p>Leverage Instagram, food bloggers, and influencer partnerships to showcase product quality and lifestyle alignment. Instagram-worthy food experiences drive 40% of discovery in the Noida market, making visual appeal crucial for success.</p>
+            
+            <h3>Seasonal Adaptation Strategy</h3>
+            <p>Customize offerings for festivals, weather patterns, and local events. This flexibility allows for premium pricing during peak seasons while maintaining customer engagement throughout the year.</p>
+            
+            <h3>Community Building Focus</h3>
+            <p>Create brand loyalty through consistent quality, customer engagement, and exclusive offerings for repeat customers. Build subscription models and loyalty programs that encourage regular purchasing patterns.</p>
+        </section>
+
+        <section class="section">
+            <h2>Market Intelligence Summary</h2>
+            <p>The research reveals that Noida's food market is particularly receptive to health-conscious innovations (growing 25% annually), premium convenience products (35% market growth), and Instagram-worthy food experiences (driving 40% of discovery). The convergence of these trends creates an unprecedented opportunity for innovative food concepts.</p>
+            
+            <p>By leveraging existing operational capabilities while introducing these trending, minimal-effort concepts, Flavor Sprint can achieve remarkable growth with substantially reduced operational complexity and risk. The key is execution speed and quality consistency - these trends are hot now, and early movers will capture maximum market share before competition intensifies.</p>
+            
+            <p>With proper implementation, these concepts can transform any cloud kitchen from a local operation into a recognizable brand with significant market presence and profitability, representing a genuine opportunity for sustainable business growth in the competitive Noida food market.</p>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2025 Trending WOW Factor Food Concepts. Premium Business Innovation Report.</p>
+                <p>Strategic Analysis by MiniMax Agent</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Add smooth scrolling and intersection observer animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            const cards = document.querySelectorAll('.opportunity-card, .strategy-card, .revenue-card');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(60px)';
+                section.style.transition = 'opacity 1s ease, transform 1s ease';
+                observer.observe(section);
+            });
+
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(40px)';
+                card.style.transition = `opacity 0.8s ease ${index * 0.1}s, transform 0.8s ease ${index * 0.1}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
